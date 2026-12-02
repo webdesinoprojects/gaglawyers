@@ -334,7 +334,8 @@ const BlogManager = ({
               onChange={(nextContent) => setFormData({ ...formData, content: nextContent })}
               required
               minHeightClass="min-h-[320px]"
-              helpText="Use the toolbar for rich formatting, or switch to HTML mode for direct source editing."
+              enableTables
+              helpText="Use the toolbar for rich formatting. Table buttons: insert a table, then click inside it to add or delete rows and columns. Tables pasted from Word or Google Docs are kept."
             />
 
             {/* Featured Image & Category */}

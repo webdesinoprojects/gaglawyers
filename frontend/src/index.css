@@ -236,6 +236,88 @@
     padding-left: 1.25rem;
   }
 
+  /* Links: Tailwind's reset makes links look like body text, so restyle them.
+     Blue-700 on white is 6.7:1 contrast; the underline marks them for
+     colour-blind readers too. */
+  .blog-article-content a {
+    color: #1d4ed8;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    text-decoration-color: rgba(29, 78, 216, 0.35);
+    transition: color 0.15s ease, text-decoration-color 0.15s ease, background-color 0.15s ease;
+    border-radius: 2px;
+  }
+
+  .blog-article-content a:hover,
+  .blog-article-content a:focus-visible {
+    color: #0b1f3a;
+    text-decoration-color: #d4af37;
+    background-color: rgba(212, 175, 55, 0.12);
+  }
+
+  /* Tables: the reset strips borders and spacing, so a table reads as loose text. */
+  .blog-article-content .blog-table-scroll {
+    margin: 2rem 0;
+    overflow-x: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .blog-article-content table {
+    width: 100%;
+    min-width: 32rem;
+    border-collapse: collapse;
+    font-size: 0.975rem;
+    line-height: 1.6;
+  }
+
+  .blog-article-content th,
+  .blog-article-content td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e5e7eb;
+    border-right: 1px solid #f1f2f4;
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .blog-article-content th:last-child,
+  .blog-article-content td:last-child {
+    border-right: 0;
+  }
+
+  .blog-article-content tr:last-child > td {
+    border-bottom: 0;
+  }
+
+  /* Header row: real <th>/<thead>, or the first row (the editor stores every cell as <td>). */
+  .blog-article-content thead th,
+  .blog-article-content thead td,
+  .blog-article-content table > tbody:first-child > tr:first-child > td,
+  .blog-article-content table > tr:first-child > td {
+    background-color: #0b1f3a;
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .blog-article-content thead a,
+  .blog-article-content table > tbody:first-child > tr:first-child > td a {
+    color: #e6d5b8;
+  }
+
+  .blog-article-content tbody tr:nth-child(even) > td {
+    background-color: #f7f9fc;
+  }
+
+  .blog-article-content td p,
+  .blog-article-content th p {
+    margin: 0;
+    font-size: inherit;
+  }
+
+
   .brand-logo-shell {
     display: inline-flex;
     align-items: center;
@@ -320,3 +402,24 @@
 .ql-toolbar .ql-fill { fill: #374151; }
 .ql-toolbar button:hover .ql-stroke { stroke: #1a2e4a; }
 .ql-toolbar button.ql-active .ql-stroke { stroke: #1a2e4a; }
+
+/* Admin editor (Quill). Kept outside @layer: quill.snow.css is unlayered and
+   would otherwise win over any layered rule. */
+.ql-container .ql-editor table {
+  margin: 0.75rem 0;
+}
+
+.ql-container .ql-editor td {
+  border: 1px solid #d1d5db;
+  padding: 6px 10px;
+}
+
+.ql-container .ql-editor table > tbody:first-child > tr:first-child > td {
+  background-color: #f1f5f9;
+  font-weight: 600;
+}
+
+.ql-snow .ql-editor a {
+  color: #1d4ed8;
+  font-weight: 600;
+}

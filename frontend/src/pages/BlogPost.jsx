@@ -73,7 +73,13 @@ const BlogPost = () => {
       .replace(/\sstyle="[^"]*"/gi, '')
       .replace(/\sstyle='[^']*'/gi, '')
       .replace(/<font[^>]*>/gi, '')
-      .replace(/<\/font>/gi, '');
+      .replace(/<\/font>/gi, '')
+      // The editor leaves an empty line above inserted/pasted tables; the table
+      // already has its own top margin, so drop it.
+      .replace(/(<p>\s*<br\s*\/?>\s*<\/p>\s*)+(?=<table)/gi, '')
+      // Wide tables scroll sideways on phones instead of breaking the layout.
+      .replace(/<table/gi, '<div class="blog-table-scroll"><table')
+      .replace(/<\/table>/gi, '</table></div>');
   };
 
   useEffect(() => {
