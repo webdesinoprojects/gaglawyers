@@ -2,6 +2,21 @@ import React, { useEffect, useState } from 'react';
 import { Upload, X, Loader } from 'lucide-react';
 import API_BASE_URL from '../config/api';
 
+// Must match ALLOWED_MIME_TYPES / ALLOWED_FORMATS in backend/utils/cloudinaryUpload.js
+const ALLOWED_IMAGE_TYPES = [
+  'image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/avif', 'image/heic', 'image/heif',
+];
+const ALLOWED_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif', 'heic', 'heif'];
+const IMAGE_ACCEPT = [...ALLOWED_IMAGE_TYPES, '.heic', '.heif', '.avif'].join(',');
+
+// Windows browsers often report HEIC files with an empty type, so fall back to
+// the extension when the browser gives no usable type.
+const isAllowedImage = (file) => {
+  const ext = (file.name.split('.').pop() || '').toLowerCase();
+  if (!ALLOWED_EXTENSIONS.includes(ext)) return false;
+  return !file.type || file.type === 'application/octet-stream' || ALLOWED_IMAGE_TYPES.includes(file.type);
+};
+
 const ImageUploader = ({
   onImageUploaded,
   currentImage = '',
@@ -28,8 +43,9 @@ const ImageUploader = ({
       return;
     }
 
-    if (!file.type.startsWith('image/')) {
-      setError('File must be an image');
+    if (!isAllowedImage(file)) {
+      const ext = (file.name.split('.').pop() || file.type || 'unknown').toUpperCase();
+      setError(`Unsupported image format (${ext}). Please upload a JPG, PNG, GIF, WebP, AVIF or HEIC image.`);
       return;
     }
 
@@ -126,7 +142,7 @@ const ImageUploader = ({
                   Click to upload or drag and drop
                 </p>
                 <p className="font-sans text-xs text-gray-500">
-                  PNG, JPG, GIF or WebP (MAX. 5MB)
+                  PNG, JPG, GIF, WebP, AVIF or HEIC (MAX. 5MB)
                 </p>
               </>
             )}
@@ -134,7 +150,7 @@ const ImageUploader = ({
           <input
             type="file"
             className="hidden"
-            accept="image/*"
+            accept={IMAGE_ACCEPT}
             onChange={handleFileChange}
             disabled={uploading}
           />

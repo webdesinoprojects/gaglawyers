@@ -1082,7 +1082,7 @@ const LocationManager = () => {
                               <div>
                                 <input
                                   type="file"
-                                  accept="image/*"
+                                  accept="image/jpeg,image/png,image/gif,image/webp,image/avif,image/heic,image/heif,.heic,.heif,.avif"
                                   onChange={(e) => {
                                     const file = e.target.files[0];
                                     if (file) handleImageUpload(index, file);
