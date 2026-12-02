@@ -3,6 +3,7 @@ import { Plus, Edit, Trash2, MapPin, Eye, EyeOff, Search, Filter, Upload, Refres
 import Button from '../../components/Button';
 import API_BASE_URL from '../../config/api';
 import { buildLocationPageSlug } from '../../utils/slugs';
+import uploadImage from '../../utils/uploadImage';
 
 const DEFAULT_SECTIONS = [
   { title: 'Why Choose Our Services', content: 'We provide comprehensive legal solutions tailored to your specific needs. Our experienced team of advocates delivers expert guidance and representation.' },
@@ -498,31 +499,14 @@ const LocationManager = () => {
   const handleImageUpload = async (index, file) => {
     if (!file) return;
 
-    const token = localStorage.getItem('adminToken');
-    const formDataUpload = new FormData();
-    formDataUpload.append('image', file);
+    const result = await uploadImage(file);
 
-    try {
-      const response = await fetch(`${API_BASE_URL}/api/cloudinary/upload`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-        body: formDataUpload,
-      });
-
-      const data = await response.json();
-
-      if (data.success) {
-        updateImage(index, 'url', data.data.url);
-        updateImage(index, 'publicId', data.data.publicId);
-        alert('Image uploaded successfully');
-      } else {
-        alert('Error uploading image: ' + data.message);
-      }
-    } catch (error) {
-      console.error('Error uploading image:', error);
-      alert('Error uploading image');
+    if (result.ok) {
+      updateImage(index, 'url', result.url);
+      updateImage(index, 'publicId', result.publicId);
+      alert('Image uploaded successfully');
+    } else {
+      alert('Error uploading image: ' + result.message);
     }
   };
 

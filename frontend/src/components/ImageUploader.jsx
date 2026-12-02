@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Upload, X, Loader } from 'lucide-react';
-import API_BASE_URL from '../config/api';
+import uploadImage from '../utils/uploadImage';
 
 // Must match ALLOWED_MIME_TYPES / ALLOWED_FORMATS in backend/utils/cloudinaryUpload.js
 const ALLOWED_IMAGE_TYPES = [
@@ -52,37 +52,15 @@ const ImageUploader = ({
     setError('');
     setUploading(true);
 
-    const formData = new FormData();
-    formData.append('image', file);
-
     try {
-      const token = localStorage.getItem('adminToken');
-      
-      const response = await fetch(`${API_BASE_URL}/api/cloudinary/upload`, {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-        body: formData,
-      });
+      const result = await uploadImage(file);
 
-      const data = await response.json();
-
-      if (response.status === 401) {
-        setError('Session expired. Please logout and login again.');
-        console.error('Auth error:', data);
-        return;
-      }
-
-      if (data.success) {
-        setPreview(data.data.url);
-        onImageUploaded(data.data.url, data.data.publicId);
+      if (result.ok) {
+        setPreview(result.url);
+        onImageUploaded(result.url, result.publicId);
       } else {
-        setError(data.message || 'Upload failed');
+        setError(result.message);
       }
-    } catch (err) {
-      setError('Network error. Make sure Cloudinary is configured.');
-      console.error('Upload error:', err);
     } finally {
       setUploading(false);
     }
