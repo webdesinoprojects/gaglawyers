@@ -95,7 +95,7 @@ const ImageUploader = ({
           <img
             src={preview}
             alt="Preview"
-            className="w-full h-64 object-cover rounded-sm"
+            className="w-full h-64 object-contain bg-gray-100 border border-gray-200 rounded-sm"
           />
           <button
             type="button"

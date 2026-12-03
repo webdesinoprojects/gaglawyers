@@ -274,7 +274,7 @@ const ServicesPageTab = ({ serviceData, onUpdate }) => {
                 <img
                   src={serviceData.cardImageUrl}
                   alt="Preview"
-                  className="w-full h-64 object-cover"
+                  className="w-full h-64 object-contain bg-gray-100"
                   onError={(e) => {
                     e.target.src = 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=80';
                   }}

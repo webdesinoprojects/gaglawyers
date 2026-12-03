@@ -95,6 +95,9 @@ const RichTextEditor = ({
 
     quillRef.current = new Quill(host, {
       theme: 'snow',
+      // Keep the link popup inside the editor: Quill flips it above the text when
+      // there is no room below (the default bounds is the whole page).
+      bounds: host,
       placeholder,
       modules: {
         toolbar: enableTables
@@ -207,7 +210,7 @@ const RichTextEditor = ({
           </div>
         </div>
       )}
-      <div className="border border-gray-300 rounded-sm overflow-hidden bg-white">
+      <div className="border border-gray-300 rounded-sm bg-white">
         <div id={id} ref={containerRef} style={{ minHeight: minHeightPx }} />
       </div>
       <textarea

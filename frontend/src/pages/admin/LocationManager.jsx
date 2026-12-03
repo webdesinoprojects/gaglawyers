@@ -1042,7 +1042,7 @@ const LocationManager = () => {
                                   <img 
                                     src={image.url} 
                                     alt={image.alt || `Image ${index + 1}`}
-                                    className="w-full h-48 object-cover"
+                                    className="w-full h-48 object-contain bg-gray-100"
                                   />
                                 </div>
                                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
